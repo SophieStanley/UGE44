@@ -1,0 +1,42 @@
+		---
+const navItems = [
+  { label: "Kalender", href: "/kalender" },
+  { label: "Tag plasteret af", href: "/tag-plasteret-af" },
+  { label: "Presse / logo / kontakt", href: "/presse-logo-kontakt" },
+  { label: "Om os", href: "/om-os" }
+];
+
+
+---
+        <header class="site-header">
+			<div class="site-header-inner">
+			<a class="logo" href="/">
+				<img src="/imgs/mørkt-logo.webp" alt="Uge 44"/>
+			</a>
+
+			<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Åben Menu">
+				<span class="sr-only">Åben menu</span>
+			</button>
+			<nav id="site-nav" class="site-nav" aria-label="Hovednavigation">
+			<ul>
+        {navItems.map((item) => (
+          <li>
+            <a href={item.href} class="nav-link">
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>	
+		</header>
+        <script>
+  const button = document.querySelector(".menu-toggle");
+  const nav = document.querySelector("#site-nav");
+
+  button?.addEventListener("click", () => {
+    const expanded = button.getAttribute("aria-expanded") === "true";
+    button.setAttribute("aria-expanded", String(!expanded));
+    nav?.classList.toggle("is-open");
+  });
+</script>
